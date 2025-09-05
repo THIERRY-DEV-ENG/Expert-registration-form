@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expert Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    td {
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    input, select, textarea {
+      width: 95%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .submit-btn {
+      text-align: center;
+    }
+
+    input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+
+  <script>
+    function validateForm() {
+      var email = document.forms["regForm"]["email"].value;
+      var dob = document.forms["regForm"]["dob"].value;
+
+      if (!email.includes("@")) {
+        alert("Please enter a valid email.");
+        return false;
+      }
+
+      if (!dob) {
+        alert("Please enter your Date of Birth.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</head>
+<body>
+
+  <form name="regForm" action="smuit.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm();">
+    <div class="form-title">Expert Registration Form</div>
+
+    <table>
+      <tr>
+        <td>First Name:</td>
+        <td><input type="text" name="first_name" required></td>
+      </tr>
+
+      <tr>
+        <td>Middle Name:</td>
+        <td><input type="text" name="middle_name"></td>
+      </tr>
+
+      <tr>
+        <td>Last Name:</td>
+        <td><input type="text" name="last_name" required></td>
+      </tr>
+
+      <tr>
+        <td>Email:</td>
+        <td><input type="email" name="email" required></td>
+      </tr>
+
+      <tr>
+        <td>Date of Birth:</td>
+        <td><input type="date" name="dob" required></td>
+      </tr>
+
+      <tr>
+        <td>Gender:</td>
+        <td>
+          <input type="radio" name="gender" value="Male" required> Male
+          <input type="radio" name="gender" value="Female"> Female
+          <input type="radio" name="gender" value="Other"> Other
+        </td>
+      </tr>
+
+      <tr>
+        <td>Location (Country):</td>
+        <td>
+          <select name="country" required>
+            <option value="">Select</option>
+            <option value="USA">RWANDA</option>
+            <option value="UK">MALI</option>
+            <option value="Kenya">SUDAN</option>
+            <option value="India">CHAD</option>
+            <option value="Other">YEMEN</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Expert Type:</td>
+        <td>
+          <select name="expert_type" required>
+            <option value="">Select</option>
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Doctor">Doctor</option>
+            <option value="Lawyer">Lawyer</option>
+            <option value="Scientist">Scientist</option>
+          </select>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Phone Number:</td>
+        <td><input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit number"></td>
+      </tr>
+
+      <tr>
+        <td>Password:</td>
+        <td><input type="password" name="password" required></td>
+      </tr>
+
+      <tr>
+        <td>Profile Picture:</td>
+        <td><input type="file" name="profile_pic"></td>
+      </tr>
+
+      <tr>
+        <td>Biography:</td>
+        <td><textarea name="bio" rows="4" placeholder="Write something about yourself..."></textarea></td>
+      </tr>
+
+      <tr>
+        <td>Skills:</td>
+        <td>
+          <input type="checkbox" name="skills[]" value="HTML"> HTML
+          <input type="checkbox" name="skills[]" value="CSS"> CSS
+          <input type="checkbox" name="skills[]" value="JavaScript"> JavaScript
+          <input type="checkbox" name="skills[]" value="PHP"> PHP
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2" class="submit-btn">
+          <input type="submit" value="Register">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+</body>
+</html>
